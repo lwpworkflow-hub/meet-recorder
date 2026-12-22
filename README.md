@@ -49,7 +49,7 @@ The settings page then opens by itself. Do these two things on it:
 ## 🎬 How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Join a Meet call] --> B[Click Record]
     B --> C{Choose what<br>to share}
     C --> D[Chrome tab]
