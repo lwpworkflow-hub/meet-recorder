@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="options.css" />
+  <title>Meet Recorder settings</title>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <h1>Meet Recorder</h1>
+    <p>Records the Google Meet tab and your microphone into one file on your own disk. No account, no upload, no network access of any kind.</p>
+  </header>
+
+  <section class="setup" aria-labelledby="setupHead">
+    <h2 id="setupHead">Two things to set up first</h2>
+    <p class="setup__note">Both are one-off. Until they're done, recordings have no microphone track and land in your Downloads folder.</p>
+
+    <ol class="steps">
+      <li class="step" id="stepMic">
+        <div class="step__body">
+          <h3>Let the extension use your microphone</h3>
+          <p>Without this only the other participants are recorded — your own voice is missing, because your mic never travels back through the meeting tab.</p>
+          <p class="step__state" id="micState">Checking…</p>
+        </div>
+        <button id="btnMic" type="button">Allow microphone</button>
+      </li>
+
+      <li class="step" id="stepFolder">
+        <div class="step__body">
+          <h3>Choose where recordings are written</h3>
+          <p>Pick your Desktop here and files land there directly. Chrome will not let an extension write outside the Downloads folder any other way.</p>
+          <p class="step__state" id="folderState">Checking…</p>
+        </div>
+        <button id="btnFolder" type="button">Choose folder</button>
+      </li>
+    </ol>
+  </section>
+
+  <form id="form" class="settings">
+
+    <fieldset>
+      <legend>Starting and stopping</legend>
+
+      <label class="field field--check">
+        <input type="checkbox" name="autoRecord" />
+        <span>
+          <strong>Offer to record as soon as a call starts</strong>
+          <em>A confirm button appears in the meeting. Chrome requires one click before it will share a tab — that rule exists to stop silent recording and cannot be bypassed.</em>
+        </span>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="autoStopOnLeave" />
+        <span><strong>Stop and save when you leave the call</strong>
+        <em>Also triggers if the tab is closed or navigated away.</em></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Seconds before recording begins</span>
+        <input type="number" name="countdownSec" min="0" max="15" />
+        <em>Gives you a moment to cancel. Zero starts immediately on click.</em>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Stop automatically after</span>
+        <span class="field__row"><input type="number" name="maxDurationMin" min="5" max="1440" /><span class="unit">minutes</span></span>
+        <em>Protects against a forgotten tab filling your disk.</em>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Audio and video</legend>
+
+      <label class="field">
+        <span class="field__label">What to record</span>
+        <select name="captureSource">
+          <option value="picker">Let me choose each time — Chrome tab, Window or Entire screen</option>
+          <option value="meetTab">Always the Google Meet tab (no picker)</option>
+        </select>
+        <em>With the chooser, other participants are only heard if you pick a Chrome tab and keep “Also share tab audio” ticked (or share the entire screen with system audio, where Chrome offers it). Windows carry no audio.</em>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="recordTabAudio" />
+        <span><strong>Record the other participants</strong><em>Audio coming out of the meeting tab.</em></span>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="recordMic" />
+        <span><strong>Record your microphone</strong><em>Mixed into the same track, with echo cancellation on.</em></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Microphone</span>
+        <select name="micDeviceId" id="micSelect"><option value="default">System default</option></select>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="audioOnly" />
+        <span><strong>Audio only</strong><em>Roughly twenty times smaller. Good for calls you only need to reread.</em></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Video size</span>
+        <select name="videoQuality">
+          <option value="480p">480p — smallest</option>
+          <option value="720p">720p — recommended</option>
+          <option value="1080p">1080p</option>
+          <option value="source">Match the tab</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Frames per second</span>
+        <input type="number" name="frameRate" min="5" max="60" />
+        <em>15 is plenty for slide-heavy calls and halves the file size.</em>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Video codec</span>
+        <select name="videoCodec">
+          <option value="vp9">VP9 — smaller files</option>
+          <option value="vp8">VP8 — widest compatibility</option>
+          <option value="h264">H.264 — best for video editors</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Audio bitrate</span>
+        <select name="audioBitrate">
+          <option value="64000">64 kbps — speech</option>
+          <option value="128000">128 kbps — recommended</option>
+          <option value="192000">192 kbps</option>
+          <option value="256000">256 kbps</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Files</legend>
+
+      <label class="field">
+        <span class="field__label">Where to save</span>
+        <select name="saveMode">
+          <option value="folder">The folder I chose above</option>
+          <option value="downloads">Downloads folder</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Subfolder inside Downloads</span>
+        <input type="text" name="downloadSubfolder" maxlength="60" />
+      </label>
+
+      <label class="field">
+        <span class="field__label">File name</span>
+        <input type="text" name="filenameTemplate" maxlength="120" />
+        <em>Available pieces: {date} {time} {title} {code} {duration}</em>
+      </label>
+      <p class="preview">Next file: <span id="namePreview">—</span></p>
+
+      <label class="field field--check">
+        <input type="checkbox" name="keepLibraryCopy" />
+        <span><strong>Keep a second copy inside the extension</strong>
+        <em>Lets you re-download a file later. Doubles the disk space each recording uses.</em></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Delete those copies after</span>
+        <span class="field__row"><input type="number" name="retentionDays" min="1" max="365" /><span class="unit">days</span></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Write to disk every</span>
+        <span class="field__row"><input type="number" name="chunkMs" min="1000" max="30000" step="500" /><span class="unit">ms</span></span>
+        <em>How much you would lose in a crash. Smaller is safer and slightly busier.</em>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Telling people</legend>
+
+      <label class="field field--check">
+        <input type="checkbox" name="showIndicator" />
+        <span><strong>Show a recording pill in the meeting</strong>
+        <em>Visible to you only. Turning it off does not hide the recording from anyone — it hides it from you.</em></span>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="showConsentBanner" />
+        <span><strong>Remind me to tell participants</strong></span>
+      </label>
+
+      <label class="field field--check">
+        <input type="checkbox" name="notifyOnSave" />
+        <span><strong>Notify me when a file is written</strong></span>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <span id="saveState" class="saveState" role="status"></span>
+      <button type="button" id="btnReset" class="ghost">Reset everything</button>
+    </div>
+  </form>
+
+  <section class="legal">
+    <h2>Before you record anyone</h2>
+    <p>Recording a conversation without telling the other people in it is a criminal offence in a lot of places. Several US states, and most of Europe under GDPR, require every participant to agree — not just you. Workplace policies often add their own rules on top.</p>
+    <p>Say out loud that you are recording, and say it at the start. If someone objects, stop. This extension deliberately shows a visible pill and a reminder banner for that reason.</p>
+  </section>
+
+  <section class="legal">
+    <h2>What this extension can reach</h2>
+    <p>Pages on meet.google.com, the audio and video of a tab you explicitly share, and your microphone. It has no permission to make network requests, so nothing it captures can leave your machine. Settings and recordings are stored locally and are never synced to your Google account.</p>
+  </section>
+
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

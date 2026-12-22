@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>Meet Recorder</title>
+</head>
+<body>
+  <main class="deck">
+    <header class="deck__head">
+      <span id="lamp" class="lamp" data-state="idle" aria-hidden="true"></span>
+      <p id="statusLine" class="deck__status">Waiting for a meeting</p>
+    </header>
+
+    <p id="timecode" class="timecode" role="timer" aria-live="off">0:00:00</p>
+    <p id="meetingName" class="deck__meeting">No call open</p>
+
+    <div class="transport">
+      <button id="btnMain" class="transport__main" type="button">Start recording</button>
+      <button id="btnPause" class="transport__aux" type="button" hidden>Pause</button>
+      <button id="btnMic" class="transport__aux" type="button" hidden>Mute mic</button>
+    </div>
+
+    <p id="notice" class="notice" hidden></p>
+
+    <dl class="readout">
+      <div><dt>Saving to</dt><dd id="destination">Downloads</dd></div>
+      <div><dt>Captured</dt><dd id="captured">—</dd></div>
+    </dl>
+
+    <section class="reel">
+      <h2 class="reel__title">Recent recordings</h2>
+      <ul id="sessionList" class="reel__list"></ul>
+      <p id="reelEmpty" class="reel__empty">Nothing recorded yet. Join a Meet call and it will appear here.</p>
+    </section>
+
+    <footer class="deck__foot">
+      <button id="btnOptions" class="link" type="button">Settings</button>
+      <button id="btnRefresh" class="link" type="button">Refresh</button>
+    </footer>
+  </main>
+
+  <template id="rowTemplate">
+    <li class="row">
+      <div class="row__main">
+        <p class="row__title"></p>
+        <p class="row__meta"></p>
+      </div>
+      <div class="row__actions">
+        <button class="link row__recover" type="button" hidden>Rebuild</button>
+        <button class="link row__delete" type="button">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

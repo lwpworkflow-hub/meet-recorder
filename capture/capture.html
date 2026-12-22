@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="capture.css" />
+  <title>Meet Recorder — choose what to record</title>
+</head>
+<body>
+  <main class="card">
+    <span id="lamp" class="lamp" data-state="picking" aria-hidden="true"></span>
+    <h1 id="head">Choose what to record</h1>
+    <p id="sub">Pick a <strong>Chrome tab</strong>, a <strong>Window</strong> or your <strong>Entire screen</strong>. To include the other participants' voices, choose the Meet tab and keep “Also share tab audio” ticked.</p>
+    <p id="clock" class="clock" hidden>0:00:00</p>
+    <div class="actions">
+      <button id="btnRetry" type="button" hidden>Choose again</button>
+      <button id="btnStop" type="button" class="stop" hidden>Stop and save</button>
+    </div>
+    <p class="hint" id="hint">Keep this window open while recording. It can stay minimised.</p>
+  </main>
+  <script type="module" src="capture.js"></script>
+</body>
+</html>
